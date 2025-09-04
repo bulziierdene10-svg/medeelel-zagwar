@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Мэдээллэн загвар - Интерактив даалгавар</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      color: #222;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+      color: #004080;
+    }
+    .question {
+      background: #fff;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #0078d7;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005a9e;
+    }
+    .result {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📘 Объектын мэдээллэн загвар - Интерактив даалгавар</h2>
+
+  <div class="question">
+    <p>1. Хүний хэл яриа нь ямар төрлийн мэдээллэн загвар вэ?</p>
+    <input type="radio" name="q1" value="a"> Хүснэгтээр илэрхийлсэн<br>
+    <input type="radio" name="q1" value="b"> Үгээр илэрхийлсэн<br>
+    <input type="radio" name="q1" value="c"> Дүрс зургаар илэрхийлсэн<br>
+    <div class="result" id="res1"></div>
+  </div>
+
+  <div class="question">
+    <p>2. Томьёо, график, ноот ямар төрлийн мэдээллэн загварт хамаарах вэ?</p>
+    <input type="radio" name="q2" value="a"> Тусгай тэмдэгтээр илэрхийлсэн<br>
+    <input type="radio" name="q2" value="b"> Дүрс зургаар илэрхийлсэн<br>
+    <input type="radio" name="q2" value="c"> Хүснэгтээр илэрхийлсэн<br>
+    <div class="result" id="res2"></div>
+  </div>
+
+  <div class="question">
+    <p>3. Хүүхэлдэйн кино нь ямар төрлийн мэдээллэн загвар вэ?</p>
+    <input type="radio" name="q3" value="a"> Гурван хэмжээст дүрс<br>
+    <input type="radio" name="q3" value="b"> Хөдөлгөөнт зураг<br>
+    <input type="radio" name="q3" value="c"> Үгээр илэрхийлсэн<br>
+    <div class="result" id="res3"></div>
+  </div>
+
+  <button onclick="checkAnswers()">✅ Шалгах</button>
+
+  <script>
+    function checkAnswers() {
+      let score = 0;
+
+      // 1-р асуулт
+      let q1 = document.querySelector('input[name="q1"]:checked');
+      if (q1) {
+        if (q1.value === "b") {
+          document.getElementById("res1").innerHTML = "Зөв ✔";
+          document.getElementById("res1").style.color = "green";
+          score++;
+        } else {
+          document.getElementById("res1").innerHTML = "Буруу ❌";
+          document.getElementById("res1").style.color = "red";
+        }
+      }
+
+      // 2-р асуулт
+      let q2 = document.querySelector('input[name="q2"]:checked');
+      if (q2) {
+        if (q2.value === "a") {
+          document.getElementById("res2").innerHTML = "Зөв ✔";
+          document.getElementById("res2").style.color = "green";
+          score++;
+        } else {
+          document.getElementById("res2").innerHTML = "Буруу ❌";
+          document.getElementById("res2").style.color = "red";
+        }
+      }
+
+      // 3-р асуулт
+      let q3 = document.querySelector('input[name="q3"]:checked');
+      if (q3) {
+        if (q3.value === "b") {
+          document.getElementById("res3").innerHTML = "Зөв ✔";
+          document.getElementById("res3").style.color = "green";
+          score++;
+        } else {
+          document.getElementById("res3").innerHTML = "Буруу ❌";
+          document.getElementById("res3").style.color = "red";
+        }
+      }
+
+      alert("Таны оноо: " + score + "/3");
+    }
+  </script>
+</body>
+</html>
